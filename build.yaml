@@ -2,19 +2,51 @@
 # For simple board + shield combinations, add them to the top level board and
 # shield arrays, for more control, add individual board + shield combinations
 # to the `include` property. You can also use the `cmake-args` property to
-# pass flags to the build command, `snippet` to add a Zephyr snippet, and
-# `artifact-name` to assign a name to distinguish build outputs from each other:
+# pass flags to the build command and `artifact-name` to assign a name to
+# distinguish build outputs from each other:
 #
-# board: [ "nice_nano" ]
+# board: [ "nice_nano_v2" ]
 # shield: [ "corne_left", "corne_right" ]
 # include:
 #   - board: bdn9_rev2
-#   - board: nice_nano
+#   - board: nice_nano_v2
 #     shield: reviung41
-#   - board: nice_nano
+#   - board: nice_nano_v2
 #     shield: corne_left
-#     snippet: studio-rpc-usb-uart
-#     cmake-args: -DCONFIG_ZMK_STUDIO=y
-#     artifact-name: corne_left_with_studio
+#     cmake-args: -DCONFIG_ZMK_USB_LOGGING=y
+#     artifact-name: corne_left_with_logging
 #
 ---
+include:
+
+# 一、【无dongle】，如果不使用display,在 left.conf 或 right.conf 进行关闭
+  # # 【方案11】  dongle：无，display：系统自带-横向  或  关闭
+  # - board: nice_nano_v2
+  #   shield: ky89_left
+  #   artifact-name: ky89_11_Left
+  #   # 带display使用
+  #   # artifact-name: ky89_11_LeftWithDefault
+  # - board: nice_nano_v2
+  #   shield: ky89_right
+  #   artifact-name: ky89_11_Right
+
+  # # 【方案12】  dongle：无，display：猫咪-横向(128*32)
+  # - board: nice_nano_v2
+  #   shield: ky89_left display_091_cat
+  #   artifact-name: ky89_12_LeftWithCat
+  # - board: nice_nano_v2
+  #   shield: ky89_right
+  #   artifact-name: ky89_12_Right
+  
+  # 【方案13】  dongle：无，display：敲鼓-竖向(128*32) By Kawvin
+  - board: nice_nano_v2
+    shield: ky89_left display_091_drum
+    artifact-name: ky89_13_LeftWithDrum
+  - board: nice_nano_v2
+    shield: ky89_right
+    artifact-name: ky89_13_Right
+
+# 四、【重置固件】 
+  - board: nice_nano_v2
+    shield: settings_reset
+    artifact-name: ky89_重置固件

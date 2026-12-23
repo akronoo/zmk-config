@@ -1,0 +1,14 @@
+file_format: "1"
+id: ky89
+name: ky89
+type: shield
+url: https://github.com/kawvin/zmk-config
+requires: [pro_micro]
+exposes: [i2c_oled]
+features:
+  - keys
+  - display
+  - encoder
+siblings:
+  - ky89_left
+  - ky89_right
