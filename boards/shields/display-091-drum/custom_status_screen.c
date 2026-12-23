@@ -17,10 +17,23 @@
 
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
+#include <zephyr/drivers/i2c.h>
 #include <zephyr/logging/log.h>
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 static const struct device *oled_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+
+static int oled_diag_init(const struct device *unused) {
+    ARG_UNUSED(unused);
+    const struct device *i2c_dev = DEVICE_DT_GET(DT_NODELABEL(i2c0));
+    LOG_INF("OLED_DIAG: display=%s ready=%d", oled_dev->name, device_is_ready(oled_dev));
+    LOG_INF("OLED_DIAG: i2c0=%s ready=%d", i2c_dev->name, device_is_ready(i2c_dev));
+    uint8_t dummy = 0;
+    int ret = i2c_reg_read_byte(i2c_dev, 0x3c, 0x00, &dummy);
+    LOG_INF("OLED_DIAG: i2c probe addr=0x3c ret=%d", ret);
+    return 0;
+}
+SYS_INIT(oled_diag_init, APPLICATION, 50);
 
 static struct zmk_widget_output_status output_status_widget;
 static struct zmk_widget_layer_status layer_status_widget;
