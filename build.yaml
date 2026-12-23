@@ -41,6 +41,7 @@ include:
   # 【方案13】  dongle：无，display：敲鼓-竖向(128*32) By Kawvin
   - board: nice_nano_v2
     shield: ky89_left display_091_drum
+    snippet: zmk-usb-logging
     artifact-name: ky89_13_LeftWithDrum
   - board: nice_nano_v2
     shield: ky89_right
