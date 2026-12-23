@@ -1,5 +1,6 @@
+layout: {zmk_keyboard: ky89}
 layers:
-  qwerty:
+  Qwerty:
   - ESCAPE
   - F1
   - F2
@@ -13,7 +14,7 @@ layers:
   - F10
   - F11
   - F12
-  - {t: number, h: toggle}
+  - Function
   - MUTE
   - '`'
   - '1'
@@ -46,12 +47,12 @@ layers:
   - ']'
   - \
   - END
-  - Ctl+ V
+  - Ctl+V
   - CAPS
   - A
   - S
   - D
-  - {t: F, h: function}
+  - {t: F, h: Function}
   - G
   - H
   - J
@@ -61,12 +62,12 @@ layers:
   - ''''
   - ENTER
   - PG UP
-  - Ctl+ X
+  - Ctl+X
   - LSHIFT
   - Z
   - X
   - C
-  - {t: V, h: symbol}
+  - {t: V, h: Symbol}
   - B
   - N
   - M
@@ -76,20 +77,20 @@ layers:
   - RSHIFT
   - UP
   - PG DN
-  - Ctl+ C
+  - Ctl+C
   - LCTRL
   - LGUI
   - LALT
-  - {t: DEL, h: control}
-  - {t: SPACE, h: number}
-  - {t: SPACE, h: number}
-  - {t: INS, h: symbol}
+  - {t: DEL, h: Control}
+  - {t: SPACE, h: Number}
+  - {t: SPACE, h: Number}
+  - {t: INS, h: Symbol}
   - RALT
   - RCTRL
   - LEFT
   - DOWN
   - RIGHT
-  number:
+  Number:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -103,7 +104,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: function, h: toggle}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '0'
   - {t: ▽, type: trans}
@@ -169,8 +170,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Ctl+Sft+ HOME
-  - Ctl+Sft+ END
+  - Ctl+Sft+HOME
+  - Ctl+Sft+END
   - {type: held}
   - ENTER
   - {t: ▽, type: trans}
@@ -179,7 +180,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  function:
+  Function:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -193,7 +194,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: symbol, h: toggle}
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - F1
@@ -231,7 +232,7 @@ layers:
   - LEFT ARROW
   - DOWN ARROW
   - RIGHT ARROW
-  - {type: held}
+  - {t: ▽, type: trans}
   - F11
   - LEFT ARROW
   - RIGHT ARROW
@@ -269,7 +270,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  symbol:
+  Symbol:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -283,7 +284,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: control, h: toggle}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - ^
@@ -359,7 +360,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  control:
+  Control:
   - '&bootloader'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -373,7 +374,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '&bootloader'
-  - {t: mouse, h: toggle}
+  - {t: Qwerty, h: toggle}
   - {t: ▽, type: trans}
   - BT CLR
   - {t: BT, h: '0'}
@@ -411,8 +412,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Sft+Ctl+ 8
-  - Ctl+ ENTER
+  - Sft+Ctl+8
+  - Ctl+ENTER
   - LEFT
   - RIGHT
   - DOWN
