@@ -84,7 +84,7 @@ layers:
   - {t: DEL, h: Control}
   - SPACE
   - SPACE
-  - {t: INS, h: Function}
+  - DEL
   - RALT
   - RCTRL
   - LEFT
