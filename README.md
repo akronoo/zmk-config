@@ -143,7 +143,7 @@ projects:
 | 层 | 名称 | 用途 | 入口 |
 |---|---|---|---|
 | 0 | Qwerty | 主输入层，顶行已含 `1–0` 与 `F1–F12` | 默认 |
-| 1 | Function | 仅 F1–F6（数字行 1–6 对应位置），其余按键全部透传 | 按住 FN（`&mo 1`） |
+| 1 | Function | 仅 F1–F6（顶行 F1–F6 对应位置，即 `FN + F1` 出 F1 … `FN + F6` 出 F6），其余按键全部透传 | 按住 FN（`&mo 1`） |
 | 2 | Control | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader | 按住 DEL（`&lt 2 DEL`） |
 
 ### 相对上游的定制
@@ -152,7 +152,7 @@ projects:
 2. **移除全部 14 个 combo**：原版「同时按相邻两键出括号/问号」的 combo 已全部删除，键位图中不再有蓝色小方框。
 3. **F / V 改为普通键**：原 `&lt 2 F`、`&lt 3 V` 的目标层对应位置为 `&trans`，形成 hold-tap 自引用导致按下/释放事件异常，现改为 `&kp F`、`&kp V`。
 4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；原两颗空格键改为普通 `&kp SPACE`，底行原 `&lt 1 INS` 改为普通 `&kp INS`（不再兼作层切换），仅保留 `&lt 2 DEL` 一个 layer-tap（按住进 Control 层）。
-5. **Function 层清空重排**：移除原 F7–F12、方向键、`END_ENTER` / `END_SEMI_ENTER` 宏及 `^ & * ( )` 符号，仅保留数字行 1–6 位置上的 F1–F6，其余全部 `&trans`；随之删除不再使用的自定义宏与行为定义。
+5. **Function 层清空重排**：移除原 F7–F12、方向键、`END_ENTER` / `END_SEMI_ENTER` 宏及 `^ & * ( )` 符号，仅保留顶行 F1–F6 对应位置上的 F1–F6（按住 FN 再按顶行 F1–F6 触发），其余全部 `&trans`；随之删除不再使用的自定义宏与行为定义。
 6. **旋钮**：全层 `sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>`，转动调音量；旋钮按下无绑定。
 7. **MUTE**：Qwerty 层第一行最右与第三行最左均为 `&kp C_MUTE`（系统静音切换），其他层为 `&trans` 透传，任何层都可用。
 8. **Control 层快捷操作**：左上角与第一行第 13 键为 `&bootloader`；第二行第 1 键 `&bt BT_CLR`，第 2–6 键 `&bt BT_SEL 0..4`；第三行第 2 键 `&ext_power EP_TOG`；第五行第 2 键 `&out OUT_TOG`；第一行第 14 键 `&to 0` 返回主层。
