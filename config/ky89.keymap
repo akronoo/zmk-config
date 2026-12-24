@@ -33,7 +33,6 @@
             >;
 
             label = "Qwerty";
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
         function_layer {
@@ -53,7 +52,6 @@
             >;
 
             label = "Function";
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
         control_layer {
@@ -70,7 +68,6 @@
             >;
 
             label = "Control";
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
     };
 };

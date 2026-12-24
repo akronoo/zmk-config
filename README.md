@@ -1,4 +1,4 @@
-# Ky89 ZMK 键盘配置
+# \`\`\`\`\`\`\`\`\`\`11Ky89 ZMK 键盘配置
 
 本仓库是 **Ky89（kawvin split89L BLE v1）** 分体无线机械键盘的 [ZMK](https://zmk.dev/) 用户配置，基于 [`kawvin/zmk-ky89`](https://github.com/kawvin/zmk-ky89) 迁移并做了键位与构建修正。通过 GitHub Actions 自动编译，产出可直接拖拽刷入的 `.uf2` 固件。
 
@@ -19,18 +19,18 @@
 
 ## 硬件规格
 
-| 项目 | 规格 |
-|---|---|
-| 键盘型号 | Ky89，主板丝印 `kawvin split89L BLE v1` |
-| 结构 | 左右分体，无线 BLE 直连（无 dongle） |
-| 主控 | 左右各一块 `nice_nano_v2`（nRF52840，蓝牙 5.0） |
-| 角色 | 左手 = BLE Central（主控，带屏幕），右手 = BLE Peripheral |
-| 键数 | 89 键，6 行，每行键数 `[15, 15, 16, 15, 15, 13]` |
-| 矩阵 | 17 列 × 6 行逻辑矩阵，`zmk,matrix-transform`（`boards/shields/ky89/ky89.dtsi`），非 physical layout，因此**不支持 ZMK Studio** |
-| 旋钮 | 左右各一个 EC11 编码器，默认绑定音量增减 |
-| 屏幕 | 左手左上角 0.91 寸 SSD1306 OLED，`128×32`，I2C 地址 `0x3c`，SDA=`P0.17` / SCL=`P0.20`，4 针 `GND / VCC / SCK / SDA`（无硬件 RST 脚） |
+| 项目     | 规格                                                                                                                                                                 |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 键盘型号   | Ky89，主板丝印 `kawvin split89L BLE v1`                                                                                                                                 |
+| 结构     | 左右分体，无线 BLE 直连（无 dongle）                                                                                                                                           |
+| 主控     | 左右各一块 `nice_nano_v2`（nRF52840，蓝牙 5.0）                                                                                                                              |
+| 角色     | 左手 = BLE Central（主控，带屏幕），右手 = BLE Peripheral                                                                                                                       |
+| 键数     | 89 键，6 行，每行键数 `[15, 15, 16, 15, 15, 13]`                                                                                                                           |
+| 矩阵     | 17 列 × 6 行逻辑矩阵，`zmk,matrix-transform`（`boards/shields/ky89/ky89.dtsi`），非 physical layout，因此**不支持 ZMK Studio**                                                      |
+| 旋钮     | 无（PCB 预留 EC11 焊盘，但本设备未装配旋钮，固件已关闭 EC11 与 sensor-bindings）                                                                                                          |
+| 屏幕     | 左手左上角 0.91 寸 SSD1306 OLED，`128×32`，I2C 地址 `0x3c`，SDA=`P0.17` / SCL=`P0.20`，4 针 `GND / VCC / SCK / SDA`（无硬件 RST 脚）                                                  |
 | USB 识别 | `VID_1D50&PID_615E`，USB 产品字符串 `Ky89`，枚举为 HID 键盘 / 消费控制 / 鼠标三个集合（ZMK 默认 VID/PID，Windows 设备管理器通常显示为「USB 输入设备」，需查 `DEVPKEY_Device_BusReportedDeviceDesc` 才能看到 `Ky89`） |
-| 供电 | 电池 + USB，`CONFIG_ZMK_EXT_POWER=y` |
+| 供电     | 电池 + USB，`CONFIG_ZMK_EXT_POWER=y`                                                                                                                                  |
 
 > 屏幕物理方向为横向长条，`build.yaml` 中方案 13 注释里的「竖向」是作者命名习惯；当前固件按横向 `128×32` 输出，未启用 `lv_disp_set_rotation`。
 
@@ -49,8 +49,8 @@
 ├── boards/shields/
 │   ├── ky89/                       # 键盘 shield：设备树、矩阵、Kconfig
 │   │   ├── ky89.dtsi               # 17×6 矩阵映射
-│   │   ├── ky89_left.overlay       # 左手：I2C/OLED、6×8 GPIO 矩阵、EC11
-│   │   ├── ky89_right.overlay      # 右手：GPIO 矩阵、EC11
+│   │   ├── ky89_left.overlay       # 左手：I2C/OLED、6×8 GPIO 矩阵
+│   │   ├── ky89_right.overlay      # 右手：GPIO 矩阵
 │   │   ├── ky89_left.conf          # 左手专用 Kconfig（默认全注释）
 │   │   ├── ky89_right.conf         # 右手专用 Kconfig（默认全注释）
 │   │   └── Kconfig.defconfig       # 左手 central 角色与设备名 "Ky89"
@@ -88,12 +88,12 @@ projects:
 
 编辑 `build.yaml` 的 `include` 列表选择方案，推送到 `main` 即自动构建：
 
-| 方案 | shield | 说明 |
-|---|---|---|
-| 11（已注释） | `ky89_left` | 系统自带状态屏 / 不启用屏幕 |
-| 12（已注释） | `ky89_left display_091_cat` | 猫咪主题，横向 128×32 |
+| 方案           | shield                                      | 说明              |
+| ------------ | ------------------------------------------- | --------------- |
+| 11（已注释）      | `ky89_left`                                 | 系统自带状态屏 / 不启用屏幕 |
+| 12（已注释）      | `ky89_left display_091_cat`                 | 猫咪主题，横向 128×32  |
 | **13（当前启用）** | `ky89_left display_091_drum` / `ky89_right` | 敲鼓主题，手感与显示兼顾，推荐 |
-| 重置固件 | `settings_reset` | 仅清除 BLE 配对与设置 |
+| 重置固件         | `settings_reset`                            | 仅清除 BLE 配对与设置   |
 
 每次成功构建在 Actions run 的 `firmware` artifact 中产出三个文件：
 
@@ -126,11 +126,11 @@ projects:
 
 进入 `NICENANO` 后盘内三个固定文件不能用来判断固件新旧：
 
-| 文件 | 说明 |
-|---|---|
-| `INDEX.HTM` | 跳转到 nice!nano 文档页，永远不变 |
-| `INFO_UF2.TXT` | Bootloader 版本 / 板型 / SoftDevice 版本，与键盘固件无关 |
-| `CURRENT.UF2` | Bootloader 导出的**当前板上闪存完整备份**（含 SoftDevice + 应用），可用来对比板上现装固件 |
+| 文件             | 说明                                                          |
+| -------------- | ----------------------------------------------------------- |
+| `INDEX.HTM`    | 跳转到 nice!nano 文档页，永远不变                                      |
+| `INFO_UF2.TXT` | Bootloader 版本 / 板型 / SoftDevice 版本，与键盘固件无关                  |
+| `CURRENT.UF2`  | Bootloader 导出的**当前板上闪存完整备份**（含 SoftDevice + 应用），可用来对比板上现装固件 |
 
 判断是否为最新版本：比对 GitHub Actions 最新成功 run 中 `firmware` artifact 的 `.uf2` 大小 / MD5，或与 `CURRENT.UF2` 逐块比对应用区数据。
 
@@ -140,11 +140,11 @@ projects:
 
 `config/ky89.keymap` 精简为 3 层，每层 89 个绑定，与 `ky89.dtsi` 矩阵严格对应。
 
-| 层 | 名称 | 用途 | 入口 |
-|---|---|---|---|
-| 0 | Qwerty | 主输入层，顶行已含 `1–0` 与 `F1–F12` | 默认 |
+| 层 | 名称       | 用途                                                                                                                                                                                           | 入口                         |
+| - | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 0 | Qwerty   | 主输入层，顶行已含 `1–0` 与 `F1–F12`                                                                                                                                                                   | 默认                         |
 | 1 | Function | 笔记本式 Fn 行：顶行 F1–F6 对应位置映射为多媒体键（`FN+F1` 静音、`FN+F2` 音量−、`FN+F3` 音量+、`FN+F4` 亮度−、`FN+F5` 亮度+、`FN+F6` 播放/暂停）；`FN+W/A/S/D` 为上/左/下/右方向键；`FN+R/T/F/G` 为 `HOME` / `PG_UP` / `END` / `PG_DN`；其余按键全部透传 | 按住顶行 FN 或左手 FN（均为 `&mo 1`） |
-| 2 | Control | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader | 按住 DEL（`&lt 2 DEL`） |
+| 2 | Control  | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader                                                                                                                                    | 按住 DEL（`&lt 2 DEL`）        |
 
 ### 相对上游的定制
 
@@ -153,7 +153,7 @@ projects:
 3. **F / V 改为普通键**：原 `&lt 2 F`、`&lt 3 V` 的目标层对应位置为 `&trans`，形成 hold-tap 自引用导致按下/释放事件异常，现改为 `&kp F`、`&kp V`。
 4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；原两颗空格键改为普通 `&kp SPACE`，底行原 `&lt 1 INS` 改为普通 `&kp INS`（不再兼作层切换），仅保留 `&lt 2 DEL` 一个 layer-tap（按住进 Control 层）。
 5. **Function 层清空重排**：移除原 F7–F12、`END_ENTER` / `END_SEMI_ENTER` 宏及 `^ & * ( )` 符号，改为笔记本式 Fn 行——顶行 F1–F6 对应位置分别绑定 `C_MUTE` / `C_VOL_DN` / `C_VOL_UP` / `C_BRI_DN` / `C_BRI_UP` / `C_PLAY_PAUSE`，W/A/S/D 对应位置绑定 `UP_ARROW` / `LEFT_ARROW` / `DOWN_ARROW` / `RIGHT_ARROW`，R/T/F/G 对应位置绑定 `HOME` / `PG_UP` / `END` / `PG_DN`，其余全部 `&trans`；直接按仍输出原键，按住 FN 再按则输出多媒体键、方向键或翻页导航键；随之删除不再使用的自定义宏与行为定义。
-6. **旋钮**：全层 `sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>`，转动调音量；旋钮按下无绑定。
+6. **无旋钮**：移除各层 `sensor-bindings`、全局 `CONFIG_EC11` 以及左右 overlay 中的 EC11 节点，避免未装配旋钮的悬空引脚误触发。
 7. **FN / MUTE**：Qwerty 层顶行右侧与第三行最左（左手区）均为 `&mo 1`（按住进 Function 层）；顶行最右保留 `&kp C_MUTE`（系统静音切换），`FN+F1` 也可静音。
 8. **Control 层快捷操作**：左上角与第一行第 13 键为 `&bootloader`；第二行第 1 键 `&bt BT_CLR`，第 2–6 键 `&bt BT_SEL 0..4`；第三行第 2 键 `&ext_power EP_TOG`；第五行第 2 键 `&out OUT_TOG`；第一行第 14 键 `&to 0` 返回主层。
 
@@ -168,7 +168,6 @@ CONFIG_BT_MAX_CONN=5
 CONFIG_BT_MAX_PAIRED=5
 CONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS=1   # 左手 BLE 直连右手
 CONFIG_BT_CTLR_TX_PWR_PLUS_8=y               # 提高发射功率，改善左右通讯
-CONFIG_EC11=y                                # 旋钮
 CONFIG_ZMK_DISPLAY=y                         # OLED
 CONFIG_ZMK_EXT_POWER=y                       # 外部电源控制
 CONFIG_ZMK_KSCAN_DEBOUNCE_PRESS_MS=5
