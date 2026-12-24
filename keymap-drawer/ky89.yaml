@@ -92,12 +92,12 @@ layers:
   - RIGHT
   Function:
   - {t: ▽, type: trans}
-  - F1
-  - F2
-  - F3
-  - F4
-  - F5
-  - F6
+  - MUTE
+  - VOL DN
+  - VOL UP
+  - BRI DN
+  - BRI UP
+  - PLAY PAUSE
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
