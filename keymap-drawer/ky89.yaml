@@ -31,7 +31,7 @@ layers:
   - '='
   - BSPC
   - HOME
-  - MUTE
+  - Function
   - TAB
   - Q
   - W

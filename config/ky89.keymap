@@ -18,7 +18,7 @@
             //  ---------------------------------------------------------------------------------
             //  |ESC  |F1 |F2 |F3 |F4 |F5 |F6 |F7 |F8 |F9 |F10|F11|F12|&mo 1|   |C_MUTE|
             //  |GRAVE|N1 |N2 |N3 |N4 |N5 |N6 |N7 |N8 |N9 |N0 |-   |=   |BSPC|   |HOME  |
-            //  |C_MUTE|TAB|Q |W |E |R |T |Y |U |I |O |P |LBKT|RBKT|BSLH|END|
+            //  |&mo 1|TAB|Q |W |E |R |T |Y |U |I |O |P |LBKT|RBKT|BSLH|END|
             //  |LC(V)|CAPS|A |S |D |F |G |H |J |K |L |SEMI|SQT|ENTER|PG_UP|
             //  |LC(X)|LSHIFT|Z|X |C |V |B |N |M |COMMA|DOT|FSLH|RSHIFT|UP|PG_DN|
             //  |LC(C)|LCTRL|LGUI|LALT|&lt 2 DEL|SPACE|SPACE|INS|RALT|RCTRL|LEFT|DOWN|RIGHT|
@@ -26,7 +26,7 @@
             bindings = <
 &kp ESCAPE  &kp F1      &kp F2    &kp F3    &kp F4     &kp F5       &kp F6       &kp F7     &kp F8    &kp F9     &kp F10   &kp F11        &kp F12     &mo 1      &kp C_MUTE
 &kp GRAVE   &kp N1      &kp N2    &kp N3    &kp N4     &kp N5       &kp N6       &kp N7     &kp N8    &kp N9     &kp N0    &kp MINUS      &kp EQUAL   &kp BSPC   &kp HOME
-&kp C_MUTE  &kp TAB     &kp Q     &kp W     &kp E      &kp R        &kp T        &kp Y      &kp U     &kp I      &kp O     &kp P          &kp LBKT    &kp RBKT   &kp BSLH    &kp END
+&mo 1       &kp TAB     &kp Q     &kp W     &kp E      &kp R        &kp T        &kp Y      &kp U     &kp I      &kp O     &kp P          &kp LBKT    &kp RBKT   &kp BSLH    &kp END
 &kp LC(V)   &kp CAPS    &kp A     &kp S     &kp D      &kp F        &kp G        &kp H      &kp J     &kp K      &kp L     &kp SEMICOLON  &kp SQT     &kp ENTER  &kp PG_UP
 &kp LC(X)   &kp LSHIFT  &kp Z     &kp X     &kp C      &kp V        &kp B        &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH       &kp RSHIFT  &kp UP     &kp PG_DN
 &kp LC(C)   &kp LCTRL   &kp LGUI  &kp LALT  &lt 2 DEL  &kp SPACE    &kp SPACE    &kp INS    &kp RALT  &kp RCTRL  &kp LEFT  &kp DOWN       &kp RIGHT
