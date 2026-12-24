@@ -6,3 +6,11 @@ config SHIELD_KY89_LEFT
 
 config SHIELD_KY89_RIGHT
     def_bool $(shields_list_contains,ky89_right)
+
+config KY89_DEBUG
+    bool "Ky89 debug build"
+    default n
+    help
+        Enable Ky89 debug-only code paths. Turned on only by the debug build
+        target in build.yaml (together with the zmk-usb-logging snippet).
+        Leave disabled for normal firmware to avoid USB CDC ACM power drain.

@@ -12,6 +12,12 @@
 #include "widgets/layer_status.h"
 #include "widgets/output_status.h"
 #include <zmk/display/widgets/battery_status.h>
+#include <zephyr/sys/util_macro.h>
+
+#if IS_ENABLED(CONFIG_KY89_DEBUG)
+#include <zephyr/logging/log.h>
+LOG_MODULE_REGISTER(ky89_debug, LOG_LEVEL_DBG);
+#endif
 
 // #include "widgets/peripheral_status.h"
 
@@ -68,6 +74,10 @@ lv_obj_t *zmk_display_status_screen() {
     // 输入输出状态
     zmk_widget_output_status_init(&output_status_widget, screen);
     lv_obj_align(zmk_widget_output_status_obj(&output_status_widget), LV_ALIGN_TOP_LEFT, 110, 0);
+
+#if IS_ENABLED(CONFIG_KY89_DEBUG)
+    LOG_INF("Ky89 debug build: USB CDC ACM logging active (128x32 status screen)");
+#endif
 
     return screen;
 }

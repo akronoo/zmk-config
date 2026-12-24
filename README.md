@@ -93,12 +93,14 @@ projects:
 | 11（已注释）      | `ky89_left`                                 | 系统自带状态屏 / 不启用屏幕 |
 | 12（已注释）      | `ky89_left display_091_cat`                 | 猫咪主题，横向 128×32  |
 | **13（当前启用）** | `ky89_left display_091_drum` / `ky89_right` | 敲鼓主题，手感与显示兼顾，推荐 |
+| 13 调试版        | `ky89_left display_091_drum` + `snippet: zmk-usb-logging` | 仅排查问题时刷左手，条件编译启用 USB CDC ACM 日志 |
 | 重置固件         | `settings_reset`                            | 仅清除 BLE 配对与设置   |
 
-每次成功构建在 Actions run 的 `firmware` artifact 中产出三个文件：
+每次成功构建在 Actions run 的 `firmware` artifact 中产出四个文件：
 
-- `ky89_13_LeftWithDrum.uf2` —— 刷**左手**（带 OLED 的半边）
+- `ky89_13_LeftWithDrum.uf2` —— 刷**左手**（带 OLED 的半边），日常正式版
 - `ky89_13_Right.uf2` —— 刷**右手**
+- `ky89_13_LeftWithDrum_Debug.uf2` —— 刷**左手**的调试版，抓日志用，抓完刷回正式版
 - `ky89_重置固件.uf2` —— 重置用，不是日常固件
 
 ---
@@ -109,13 +111,28 @@ projects:
 
 1. 用支持数据传输的 USB 线连接要刷的半边到电脑。
 2. **进入 bootloader**：快速**双击主控板上的 RST（复位）键**，Windows 会出现可移动磁盘 **`NICENANO`**。
-   - 备选方式（无需找物理按键）：按住 Qwerty 底行第 5 键 `DEL`（`&lt 4 DEL`）进入 Control 层，再按最左上角键（绑定 `&bootloader`），同样会进入 `NICENANO`。
+   - 备选方式（无需找物理按键）：按住 Qwerty 底行第 5 键 `DEL`（`&lt 2 DEL`）进入 Control 层，再按最左上角键（绑定 `&bootloader`），同样会进入 `NICENANO`。
    - 若双击无反应：换数据线/USB 口，或用镊子快速双击短接 `RST` 与 `GND` 焊盘。
 3. 将对应 `.uf2` 拖入 `NICENANO` 盘：
    - 右手 → `ky89_13_Right.uf2`
    - 左手 → `ky89_13_LeftWithDrum.uf2`
 4. 复制完成后板子自动重启、盘符消失即刷写成功。**Windows 常弹出「0x800701B1：指定不存在的设备」或「文件复制错误」，这是 UF2 边收边写、写完立即重启卸载盘符导致的正常现象，点「取消」即可**；判断成功以盘符消失后键盘可正常输入、左手 OLED 点亮为准。
 5. 两边都刷完后拔掉 USB，同时给两边上电（或同时按一下两边复位键），ZMK 自动完成 BLE 配对，左手为主控直连右手。
+
+### 调试固件（USB CDC ACM 日志，条件编译）
+
+正式版**不编译** USB CDC ACM 与日志代码，以免增加静态功耗、阻碍深度睡眠（ZMK 官方明确警告 USB logging 会明显缩短电池续航）。需要抓启动日志时按条件编译单独产出调试版：
+
+- `build.yaml` 的 `ky89_13_LeftWithDrum_Debug` 目标使用 `snippet: zmk-usb-logging` + `cmake-args: -DCONFIG_KY89_DEBUG=y`。
+- `boards/shields/ky89/Kconfig.shield` 定义 `config KY89_DEBUG`（默认 `n`）。
+- `boards/shields/display-091-drum/custom_status_screen.c` 中 `LOG_MODULE_REGISTER` 与启动标记日志由 `#if IS_ENABLED(CONFIG_KY89_DEBUG)` 包裹，正式版编译期直接剔除。
+
+使用步骤：
+
+1. 只把 `ky89_13_LeftWithDrum_Debug.uf2` 刷入**左手**（右手固件不变）。
+2. USB 线连接左手，在 Windows 设备管理器「端口 (COM 和 LPT)」中找到 `USB Serial Device (COMx)`。
+3. 用 PuTTY / Tera Term 打开该串口，波特率 115200，然后按一下 RST 即可看到启动日志；出现 `Ky89 debug build: USB CDC ACM logging active (128x32 status screen)` 表示调试版已生效。
+4. 抓完日志**务必刷回正式版** `ky89_13_LeftWithDrum.uf2`，恢复续航。
 
 ### 遇到配对问题
 
