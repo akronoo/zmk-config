@@ -1,6 +1,6 @@
 # \`\`\`\`\`\`\`\`\`\`11Ky89 ZMK 键盘配置
 
-本仓库是 **Ky89（kawvin split89L BLE v1）** 分体无线机械键盘的 [ZMK](https://zmk.dev/) 用户配置，基于 [`kawvin/zmk-ky89`](https://github.com/kawvin/zmk-ky89) 迁移并做了键位与构建修正。通过 GitHub Actions 自动编译，产出可直接拖拽刷入的 `.uf2` 固件。
+本仓库是 **Ky89（左手 `kawvin split89L BLE v1` / 右手 `kawvin split89B BLE v1`）** 分体无线机械键盘的 [ZMK](https://zmk.dev/) 用户配置，基于 [`kawvin/zmk-ky89`](https://github.com/kawvin/zmk-ky89) 迁移并做了键位与构建修正。通过 GitHub Actions 自动编译，产出可直接拖拽刷入的 `.uf2` 固件。
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 项目     | 规格                                                                                                                                                                 |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 键盘型号   | Ky89，主板丝印 `kawvin split89L BLE v1`                                                                                                                                 |
+| 键盘型号   | Ky89，左手主板 `kawvin split89L BLE v1`，右手主板 `kawvin split89B BLE v1`                                                                                                   |
 | 结构     | 左右分体，无线 BLE 直连（无 dongle）                                                                                                                                           |
 | 主控     | 左右各一块 `nice_nano_v2`（nRF52840，蓝牙 5.0）                                                                                                                              |
 | 角色     | 左手 = BLE Central（主控，带屏幕），右手 = BLE Peripheral                                                                                                                       |
