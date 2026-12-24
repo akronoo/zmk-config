@@ -11,22 +11,6 @@
 #include <dt-bindings/zmk/outputs.h>
 
 / {
-    macros {
-        end_enter: end_enter {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp END &kp ENTER>;
-            label = "END_ENTER";
-        };
-
-        end_semi_enter: end_semi_enter {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp END &kp SEMI &kp ENTER>;
-            label = "END_SEMI_ENTER";
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
@@ -53,16 +37,16 @@
         };
 
         function_layer {
-            //  F1–F12、方向键、END_ENTER / END_SEMI_ENTER 宏，以及原 Symbol 层的 ^ & * ( )
+            //  仅保留 F1–F6（数字行 1–6 对应位置），其余全部透传
             //  入口：按住 FN（&mo 1）
 
             bindings = <
-&trans  &trans  &trans          &trans           &trans           &trans  &trans   &trans          &trans          &trans          &trans      &trans           &trans  &trans    &trans
-&trans  &kp F1  &kp F2          &kp F3           &kp F4           &kp F5  &trans   &trans          &trans           &kp CARET       &kp AMPS    &kp STAR         &kp LPAR  &kp RPAR  &trans
-&trans  &trans  &kp F6          &mt F7 UP_ARROW  &kp F8           &kp F9  &kp F10  &trans          &kp HOME         &kp UP_ARROW    &kp END     &trans           &trans  &trans  &trans  &trans
-&trans  &trans  &kp LEFT_ARROW  &kp DOWN_ARROW   &kp RIGHT_ARROW  &trans  &kp F11  &kp LEFT_ARROW  &kp RIGHT_ARROW  &kp DOWN_ARROW  &end_enter  &end_semi_enter  &trans  &trans  &trans
-&trans  &trans  &trans          &trans           &trans           &trans  &kp F12  &kp PG_DN       &kp PG_UP        &trans          &trans      &trans           &trans  &trans  &trans
-&trans  &trans  &trans          &trans           &trans           &trans  &trans   &trans          &trans           &trans          &trans      &trans           &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
             label = "Function";
