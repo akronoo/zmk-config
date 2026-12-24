@@ -14,8 +14,8 @@ layers:
   - F10
   - F11
   - F12
-  - Function
-  - MUTE
+  - {t: PRINTSCREEN, h: Control}
+  - {t: PAUSE BREAK, h: Function}
   - '`'
   - '1'
   - '2'
@@ -104,8 +104,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
   - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -194,7 +194,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '&bootloader'
-  - {t: Qwerty, h: toggle}
+  - {t: Qwerty, h: toggle, type: held}
   - {t: ▽, type: trans}
   - BT CLR
   - {t: BT, h: '0'}
@@ -261,7 +261,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}

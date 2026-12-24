@@ -143,18 +143,18 @@ projects:
 | 层 | 名称       | 用途                                                                                                                                                                                           | 入口                         |
 | - | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
 | 0 | Qwerty   | 主输入层，顶行已含 `1–0` 与 `F1–F12`                                                                                                                                                                   | 默认                         |
-| 1 | Function | 笔记本式 Fn 行：顶行 F1–F6 对应位置映射为多媒体键（`FN+F1` 静音、`FN+F2` 音量−、`FN+F3` 音量+、`FN+F4` 亮度−、`FN+F5` 亮度+、`FN+F6` 播放/暂停）；`FN+W/A/S/D` 为上/左/下/右方向键；`FN+R/T/F/G` 为 `HOME` / `PG_UP` / `END` / `PG_DN`；其余按键全部透传 | 按住顶行 FN 或左手 FN（均为 `&mo 1`） |
-| 2 | Control  | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader                                                                                                                                    | 按住 DEL（`&lt 2 DEL`）        |
+| 1 | Function | 笔记本式 Fn 行：顶行 F1–F6 对应位置映射为多媒体键（`FN+F1` 静音、`FN+F2` 音量−、`FN+F3` 音量+、`FN+F4` 亮度−、`FN+F5` 亮度+、`FN+F6` 播放/暂停）；`FN+W/A/S/D` 为上/左/下/右方向键；`FN+R/T/F/G` 为 `HOME` / `PG_UP` / `END` / `PG_DN`；其余按键全部透传 | 左手 FN（`&mo 1`）或右手 PAUSE 长按（`&lt 1 PAUSE_BREAK`） |
+| 2 | Control  | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader                                                                                                                                    | 按住 DEL（`&lt 2 DEL`）或右手 PRTSC 长按（`&lt 2 PRINTSCREEN`） |
 
 ### 相对上游的定制
 
 1. **修复 FN 错位**：原版 FN 绑定 `&to 1` 会锁定进入 Number 层（重映射字母区 30 键），造成「按 FN 后键位基本错位」。现改为按住临时进 Function 层，松开即回 Qwerty，消除了卡层。
 2. **移除全部 14 个 combo**：原版「同时按相邻两键出括号/问号」的 combo 已全部删除，键位图中不再有蓝色小方框。
 3. **F / V 改为普通键**：原 `&lt 2 F`、`&lt 3 V` 的目标层对应位置为 `&trans`，形成 hold-tap 自引用导致按下/释放事件异常，现改为 `&kp F`、`&kp V`。
-4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；原两颗空格键改为普通 `&kp SPACE`，底行原 `&lt 1 INS` 改为普通 `&kp INS`（不再兼作层切换），仅保留 `&lt 2 DEL` 一个 layer-tap（按住进 Control 层）。
+4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；原两颗空格键改为普通 `&kp SPACE`，底行原 `&lt 1 INS` 改为普通 `&kp INS`（不再兼作层切换）；底行 `&lt 2 DEL` 与顶行右侧两个 layer-tap 构成当前的层入口。
 5. **Function 层清空重排**：移除原 F7–F12、`END_ENTER` / `END_SEMI_ENTER` 宏及 `^ & * ( )` 符号，改为笔记本式 Fn 行——顶行 F1–F6 对应位置分别绑定 `C_MUTE` / `C_VOL_DN` / `C_VOL_UP` / `C_BRI_DN` / `C_BRI_UP` / `C_PLAY_PAUSE`，W/A/S/D 对应位置绑定 `UP_ARROW` / `LEFT_ARROW` / `DOWN_ARROW` / `RIGHT_ARROW`，R/T/F/G 对应位置绑定 `HOME` / `PG_UP` / `END` / `PG_DN`，其余全部 `&trans`；直接按仍输出原键，按住 FN 再按则输出多媒体键、方向键或翻页导航键；随之删除不再使用的自定义宏与行为定义。
 6. **无旋钮**：移除各层 `sensor-bindings`、全局 `CONFIG_EC11` 以及左右 overlay 中的 EC11 节点，避免未装配旋钮的悬空引脚误触发。
-7. **FN / MUTE**：Qwerty 层顶行右侧与第三行最左（左手区）均为 `&mo 1`（按住进 Function 层）；顶行最右保留 `&kp C_MUTE`（系统静音切换），`FN+F1` 也可静音。
+7. **右手 FN / MUTE 改为 layer-tap**：顶行右侧原 FN 改为 `&lt 2 PRINTSCREEN`（轻按 PrtSc，长按进 Control 层）；顶行最右原 `C_MUTE` 改为 `&lt 1 PAUSE_BREAK`（轻按 Pause，长按进 Function 层）。第三行最左（左手区）仍为 `&mo 1`（按住进 Function 层）；静音改由 `FN+F1` 触发。
 8. **Control 层快捷操作**：左上角与第一行第 13 键为 `&bootloader`；第二行第 1 键 `&bt BT_CLR`，第 2–6 键 `&bt BT_SEL 0..4`；第三行第 2 键 `&ext_power EP_TOG`；第五行第 2 键 `&out OUT_TOG`；第一行第 14 键 `&to 0` 返回主层。
 
 ---
