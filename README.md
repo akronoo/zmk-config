@@ -42,7 +42,7 @@
 .
 ├── build.yaml                      # GitHub Actions 构建矩阵（选择硬件组合）
 ├── config/
-│   ├── ky89.keymap                 # 键位映射（6 层 + 自定义行为）
+│   ├── ky89.keymap                 # 键位映射（3 层 + 自定义宏）
 │   ├── ky89.conf                   # 全局 Kconfig 功能开关
 │   ├── ky89.json                   # keymap-drawer 物理布局定义
 │   └── west.yml                    # ZMK 源码分支与依赖
@@ -69,7 +69,7 @@
 
 ### 构建来源
 
-`config/west.yml` 指向带鼠标键支持的 ZMK 分支：
+`config/west.yml` 沿用上游的 ZMK 鼠标键分支（当前配置已移除鼠标键层，保留该分支以维持与既有构建工作流兼容）：
 
 ```yaml
 remotes:
@@ -138,26 +138,24 @@ projects:
 
 ## 键位配置说明
 
-`config/ky89.keymap` 共 6 层，每层 89 个绑定，与 `ky89.dtsi` 矩阵严格对应。
+`config/ky89.keymap` 精简为 3 层，每层 89 个绑定，与 `ky89.dtsi` 矩阵严格对应。
 
-| 层 | 名称 | 用途 |
-|---|---|---|
-| 0 | Qwerty | 主输入层；FN 键按住进 Function 层；底行 `DEL/SPACE/INS` 为 layer-tap |
-| 1 | Number | 数字小键盘与导航键，由 `&lt 1 SPACE` 等触发 |
-| 2 | Function | F1–F12、方向键、`END_ENTER` / `END_SEMI_ENTER` 宏；由按住 FN（`&mo 2`）触发 |
-| 3 | Symbol | `^ & * ( )` 符号，由 `&lt 3 INS` 触发 |
-| 4 | Control | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader |
-| 5 | mouse | 鼠标移动与左右中键（当前**无入口**，如需可在 Control 层补 `&mo 5`） |
+| 层 | 名称 | 用途 | 入口 |
+|---|---|---|---|
+| 0 | Qwerty | 主输入层，顶行已含 `1–0` 与 `F1–F12` | 默认 |
+| 1 | Function | F1–F12、方向键、`END_ENTER` / `END_SEMI_ENTER` 宏、`^ & * ( )` 符号 | 按住 FN（`&mo 1`）或按住 INS（`&lt 1 INS`） |
+| 2 | Control | 系统控制：蓝牙清配对/选通道、开关电源、切换 USB/BLE 输出、返回 Qwerty、进入 bootloader | 按住 DEL（`&lt 2 DEL`） |
 
 ### 相对上游的定制
 
-1. **修复 FN 错位**：原版 FN 绑定 `&to 1` 会锁定进入 Number 层（重映射字母区 30 键），造成「按 FN 后键位基本错位」。现改为 `&mo 2`（按住临时进 Function 层，松开即回 Qwerty），其他层 FN 位置为 `&trans`，Control 层用 `&to 0` 返回，消除了卡层。
+1. **修复 FN 错位**：原版 FN 绑定 `&to 1` 会锁定进入 Number 层（重映射字母区 30 键），造成「按 FN 后键位基本错位」。现改为按住临时进 Function 层，松开即回 Qwerty，消除了卡层。
 2. **移除全部 14 个 combo**：原版「同时按相邻两键出括号/问号」的 combo 已全部删除，键位图中不再有蓝色小方框。
 3. **F / V 改为普通键**：原 `&lt 2 F`、`&lt 3 V` 的目标层对应位置为 `&trans`，形成 hold-tap 自引用导致按下/释放事件异常，现改为 `&kp F`、`&kp V`。
-4. **自定义行为**：`HOMEROW_MODS`（`hm`）、`LTQ`（`ltq`）、`AUTO_SHIFT`（`as`）、`END_ENTER`、`END_SEMI_ENTER` 宏定义保留在文件中（当前 Qwerty 层 A/S/D 等为普通键，注释已同步）。
-5. **旋钮**：全层 `sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>`，转动调音量；旋钮按下无绑定。
-6. **MUTE**：Qwerty 层第一行最右与第三行最左均为 `&kp C_MUTE`（系统静音切换），其他层为 `&trans` 透传，任何层都可用。
-7. **Control 层快捷操作**：左上角与第一行第 13 键为 `&bootloader`；第二行第 1 键 `&bt BT_CLR`，第 2–6 键 `&bt BT_SEL 0..4`；第三行第 2 键 `&ext_power EP_TOG`；第五行第 2 键 `&out OUT_TOG`；第一行第 14 键 `&to 0` 返回主层。
+4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；`^ & * ( )` 并入 Function 层，原两颗空格键改为普通 `&kp SPACE`，底行仅保留 `&lt 2 DEL` 与 `&lt 1 INS` 两个 layer-tap。
+5. **自定义宏**：保留 `END_ENTER`、`END_SEMI_ENTER` 两个宏；未使用的 `HOMEROW_MODS` / `LTQ` / `AUTO_SHIFT` 自定义行为已从文件中移除。
+6. **旋钮**：全层 `sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>`，转动调音量；旋钮按下无绑定。
+7. **MUTE**：Qwerty 层第一行最右与第三行最左均为 `&kp C_MUTE`（系统静音切换），其他层为 `&trans` 透传，任何层都可用。
+8. **Control 层快捷操作**：左上角与第一行第 13 键为 `&bootloader`；第二行第 1 键 `&bt BT_CLR`，第 2–6 键 `&bt BT_SEL 0..4`；第三行第 2 键 `&ext_power EP_TOG`；第五行第 2 键 `&out OUT_TOG`；第一行第 14 键 `&to 0` 返回主层。
 
 ---
 
@@ -170,7 +168,6 @@ CONFIG_BT_MAX_CONN=5
 CONFIG_BT_MAX_PAIRED=5
 CONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS=1   # 左手 BLE 直连右手
 CONFIG_BT_CTLR_TX_PWR_PLUS_8=y               # 提高发射功率，改善左右通讯
-CONFIG_ZMK_MOUSE=y                           # 鼠标键支持
 CONFIG_EC11=y                                # 旋钮
 CONFIG_ZMK_DISPLAY=y                         # OLED
 CONFIG_ZMK_EXT_POWER=y                       # 外部电源控制
