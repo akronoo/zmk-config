@@ -191,9 +191,11 @@ CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=3600000        # 全局 60 分钟（drum 主题另
 
 ## 键位图
 
-`.github/workflows/draw-keymaps.yml` 在 `config/*.keymap` 变更时自动运行 [keymap-drawer](https://github.com/caksoylar/keymap-drawer)，生成并提交：
+![Ky89 三层级位图](keymap-drawer/ky89.svg)
 
-- `keymap-drawer/ky89.svg` —— 可视化键位图
+`.github/workflows/draw-keymaps.yml` 在 `config/*.keymap` 变更时自动运行 [keymap-drawer](https://github.com/caksoylar/keymap-drawer)，结合 `config/ky89.json` 的物理布局定义，生成并提交：
+
+- `keymap-drawer/ky89.svg` —— 可视化键位图（Qwerty / Function / Control 三层）
 - `keymap-drawer/ky89.yaml` —— 键位数据（YAML）
 
 图中的 `▽` 表示 `&trans`（透传至下层）；若日后重新启用 combo，组合键会以蓝色小方框标在参与组合的两键中间。
