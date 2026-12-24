@@ -46,15 +46,12 @@ include:
     shield: ky89_right
     artifact-name: ky89_13_Right
 
-  # 【方案13 调试版】仅排查问题时刷左手，通过 USB CDC ACM 输出启动/运行日志。
-  # 条件编译：snippet 仅在 debug 目标启用 USB CDC ACM 与 logging；
-  # -DCONFIG_KY89_DEBUG=y 打开 #if IS_ENABLED(CONFIG_KY89_DEBUG) 包裹的调试代码。
-  # 正式版 ky89_13_LeftWithDrum 不含这些代码，续航不受影响。
-  - board: nice_nano_v2
-    shield: ky89_left display_091_drum
-    artifact-name: ky89_13_LeftWithDrum_Debug
-    snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_KY89_DEBUG=y
+  # 【方案13 调试版】（已关闭，需抓取 USB CDC ACM 日志时取消以下注释）
+  # - board: nice_nano_v2
+  #   shield: ky89_left display_091_drum
+  #   artifact-name: ky89_13_LeftWithDrum_Debug
+  #   snippet: zmk-usb-logging
+  #   cmake-args: -DCONFIG_KY89_DEBUG=y
 
 # 四、【重置固件】 
   - board: nice_nano_v2

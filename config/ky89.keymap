@@ -38,13 +38,14 @@
         function_layer {
             //  笔记本式 Fn 行：顶行 F1–F6 对应位置映射为多媒体功能键
             //  FN+F1 静音 / FN+F2 音量- / FN+F3 音量+ / FN+F4 亮度- / FN+F5 亮度+ / FN+F6 播放暂停
+            //  FN+` 组合成 ENTER；FN+1234 对应数字：1→7 / 2→8 / 3→9 / 4→0
             //  FN+WASD 对应方向键：W 上 / A 左 / S 下 / D 右
             //  FN+RTFG 对应翻页导航：R HOME / T PG_UP / F END / G PG_DN
             //  其余全部透传；入口：左手 FN（&mo 1）或右手 PAUSE 长按（&lt 1 PAUSE_BREAK）
 
             bindings = <
 &trans  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_BRI_DN  &kp C_BRI_UP  &kp C_PLAY_PAUSE  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&kp ENTER  &kp N7   &kp N8        &kp N9        &kp N0        &trans        &trans            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &kp UP_ARROW  &trans  &kp HOME  &kp PG_UP  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END  &kp PG_DN  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
