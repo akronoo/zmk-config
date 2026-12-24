@@ -151,7 +151,7 @@ projects:
 1. **修复 FN 错位**：原版 FN 绑定 `&to 1` 会锁定进入 Number 层（重映射字母区 30 键），造成「按 FN 后键位基本错位」。现改为按住临时进 Function 层，松开即回 Qwerty，消除了卡层。
 2. **移除全部 14 个 combo**：原版「同时按相邻两键出括号/问号」的 combo 已全部删除，键位图中不再有蓝色小方框。
 3. **F / V 改为普通键**：原 `&lt 2 F`、`&lt 3 V` 的目标层对应位置为 `&trans`，形成 hold-tap 自引用导致按下/释放事件异常，现改为 `&kp F`、`&kp V`。
-4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；`^ & * ( )` 并入 Function 层，原两颗空格键改为普通 `&kp SPACE`，底行 `INS` 改为普通 `&kp DEL`，仅保留 `&lt 2 DEL` 一个 layer-tap（按住进 Control 层）。
+4. **精简为 3 层**：删除无入口的 mouse 层（及 `CONFIG_ZMK_MOUSE` 与鼠标键 include）、冗余的 Number 小键盘层与仅 5 键的 Symbol 层；`^ & * ( )` 并入 Function 层，原两颗空格键改为普通 `&kp SPACE`，底行原 `&lt 1 INS` 改为普通 `&kp INS`（不再兼作层切换），仅保留 `&lt 2 DEL` 一个 layer-tap（按住进 Control 层）。
 5. **自定义宏**：保留 `END_ENTER`、`END_SEMI_ENTER` 两个宏；未使用的 `HOMEROW_MODS` / `LTQ` / `AUTO_SHIFT` 自定义行为已从文件中移除。
 6. **旋钮**：全层 `sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>`，转动调音量；旋钮按下无绑定。
 7. **MUTE**：Qwerty 层第一行最右与第三行最左均为 `&kp C_MUTE`（系统静音切换），其他层为 `&trans` 透传，任何层都可用。
