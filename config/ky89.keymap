@@ -80,7 +80,7 @@
             //  |      |as GRAVE ESC|F1      |F2      |F3       |F4         |F5  |F6  |    |F7  |F8         |F9       |F10     |F11        |F12         |&mo 2|    |C_MUTE|
             //  |      |as ESC GRAVE|N1      |N2      |N3       |N4         |N5  |N6  |    |N7  |N8         |N9       |N0      |MINUS      |A_PLUS EQUAL|BSPC |    |HOME  |
             //  |C_MUTE|TAB         |Q       |W       |E        |R          |T   |    |    |Y   |U          |I        |O       |P          |LBKT        |RBKT |BSLH|END   |
-            //  |1     |CAPS        |H_LGUI A|H_LALT S|H_LCTRL D|H_LSHF F   |G   |    |    |H   |H_RSHF J   |H_RCTRL K|H_RALT L|H_RGUI SEMI|SQT         |ENTER|    |PG_UP |
+            //  |1     |CAPS        |A       |S       |D        |F          |G   |    |    |H   |J          |K        |L       |SEMI       |SQT         |ENTER|    |PG_UP |
             //  |2     |LSHIFT      |Z       |X       |C        |V          |B   |    |    |N   |M          |COMMA    |DOT     |FSLH       |RSHIFT      |UP   |    |PG_DN |
             //  |3     |LCTRL       |LGUI    |LALT    |&lt 2 DEL|&lt 1 SPACE|    |    |    |    |&lt 1 SPACE|&lt 3 INS|RALT    |RCTRL      |LEFT        |DOWN |    |RIGHT |
 
@@ -88,8 +88,8 @@
 &kp ESCAPE  &kp F1      &kp F2    &kp F3    &kp F4     &kp F5       &kp F6       &kp F7     &kp F8    &kp F9     &kp F10   &kp F11        &kp F12     &mo 2      &kp C_MUTE
 &kp GRAVE   &kp N1      &kp N2    &kp N3    &kp N4     &kp N5       &kp N6       &kp N7     &kp N8    &kp N9     &kp N0    &kp MINUS      &kp EQUAL   &kp BSPC   &kp HOME
 &kp C_MUTE  &kp TAB     &kp Q     &kp W     &kp E      &kp R        &kp T        &kp Y      &kp U     &kp I      &kp O     &kp P          &kp LBKT    &kp RBKT   &kp BSLH    &kp END
-&kp LC(V)   &kp CAPS    &kp A     &kp S     &kp D      &lt 2 F      &kp G        &kp H      &kp J     &kp K      &kp L     &kp SEMICOLON  &kp SQT     &kp ENTER  &kp PG_UP
-&kp LC(X)   &kp LSHIFT  &kp Z     &kp X     &kp C      &lt 3 V      &kp B        &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH       &kp RSHIFT  &kp UP     &kp PG_DN
+&kp LC(V)   &kp CAPS    &kp A     &kp S     &kp D      &kp F        &kp G        &kp H      &kp J     &kp K      &kp L     &kp SEMICOLON  &kp SQT     &kp ENTER  &kp PG_UP
+&kp LC(X)   &kp LSHIFT  &kp Z     &kp X     &kp C      &kp V        &kp B        &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH       &kp RSHIFT  &kp UP     &kp PG_DN
 &kp LC(C)   &kp LCTRL   &kp LGUI  &kp LALT  &lt 4 DEL  &lt 1 SPACE  &lt 1 SPACE  &lt 3 INS  &kp RALT  &kp RCTRL  &kp LEFT  &kp DOWN       &kp RIGHT
             >;
 
