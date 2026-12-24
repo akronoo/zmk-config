@@ -167,6 +167,7 @@ projects:
 CONFIG_BT_MAX_CONN=5
 CONFIG_BT_MAX_PAIRED=5
 CONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS=1   # 左手 BLE 直连右手
+CONFIG_ZMK_HID_REPORT_TYPE_NKRO=y            # 全键无冲（不启用扩展报告；部分 BIOS/UEFI 可能不识别）
 CONFIG_BT_CTLR_TX_PWR_PLUS_8=y               # 提高发射功率，改善左右通讯
 CONFIG_ZMK_DISPLAY=y                         # OLED
 CONFIG_ZMK_EXT_POWER=y                       # 外部电源控制
@@ -205,6 +206,7 @@ CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=3600000        # 全局 60 分钟（drum 主题另
 
 - **设备管理器找不到「Ky89」**：ZMK 默认使用 `VID_1D50&PID_615E`，Windows 显示为通用「USB 输入设备」；名称存在 USB 产品字符串（`DEVPKEY_Device_BusReportedDeviceDesc`）中。
 - **不支持 ZMK Studio**：`ky89.dtsi` 使用 `zmk,matrix-transform` 而非 physical layout，且未启用 Studio RPC，改键位需通过源码编译。
+- **全键无冲与 BIOS 兼容**：已启用 `CONFIG_ZMK_HID_REPORT_TYPE_NKRO=y`（取代默认 6 键 HKRO 报告），系统内可同时按下任意多键；但 NKRO 非 Boot Keyboard 协议，部分 BIOS/UEFI 设置界面可能无法输入，如需可移除该配置回退到 6 键无冲。
 - **深度睡眠屏幕可能无法唤醒**：ZMK 已知问题；如出现可按 RST 或重新插拔 USB，或关闭 `CONFIG_ZMK_SLEEP`。
 - **竖屏显示**：当前固件按横向 `128×32` 输出，`display-091-drum/custom_status_screen.c` 中 `lv_disp_set_rotation(NULL, LV_DISP_ROT_90)` 被注释；若屏幕物理竖装，需启用旋转并重新排布控件坐标。
 - **本仓库实例的硬件排查记录**：该键盘左手 OLED 在启动日志中报 `i2c_nrfx_twi: Error on I2C line occurred for message 0` + `ssd1306: Failed to write command`，已通过息屏/控件/SDA-SCL 对调/I2C 地址 `0x3d` 等固件测试排除软件原因，指向屏幕焊接、供电或模组本身故障；另 CAPS 键（`RC(3,0)`）按下无反应，配置合法，同样指向硬件。
